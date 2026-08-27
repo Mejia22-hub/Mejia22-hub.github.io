@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tierra Azteca-Reservaciones</title>
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+
+    <body>
+        <header>
+            <h1>Tierra Azteca</h1>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="reservaciones.html">Reservaciones</a>
+                <a href="login.html">Cerrar Sesion</a>
+            </nav>
+        </header>
+
+        <main class="reservaciones">
+            <section class="">
+                <h2>Reservaciones</h2>
+                <p>
+                    Reserva tu mesa en Tierra Azteca y disfruta
+                    de una experiencia gastronomía con autenticos
+                    sabores mexicanos.
+                </p>
+            </section>
+
+            <section class="formulario-reserva">
+                <form action="Confirmacion.html" method="get">
+                    <div class="campo-reserva">
+                        <label for="nombre">Nombre completo</label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Escriba tu nombre"
+                            required>
+                    </div>
+
+                    <div class="campo-reserva">
+                        <label for="telefono">Telefono</label>
+                        <input 
+                        type="tel"
+                        id="telefono"
+                        placeholder="Ejemplo: 555-1024"
+                        required>
+                    </div>
+
+                    <div class="campo-reserva">
+                        <label for="personas">Numero de personas</label>
+                        <select
+                            id="personas"
+                            name="personas"
+                            required>
+
+                            <option value="">selecciona una cantidad</option>
+                            <option value="1">1 persona</option>
+                            <option value="2">2 persona</option>
+                            <option value="3">3 persona</option>
+                            <option value="4">4 persona</option>
+                            <option value="5">5 persona</option>
+                            <option value="6">6 persona</option>
+                            <option value="7">7 persona</option>
+                            <option value="8">8 persona</option>
+                        </select>
+                    </div>
+
+                    <div class="fila-reserva">
+                        <div class="campo-reserva">
+                            <label for="fecha">Fecha</label>
+                            <input
+                                type="date"
+                                id="fecha"
+                                name="fecha"
+                                required>
+                        </div>
+
+                        <div class="campo-reserva">
+                            <label for="hora">Hora</label>
+                            <input
+                                type="time"
+                                id="hora"
+                                name="hora"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="campo-reserva">
+                        <label for="comentarios">Comentarios</label>
+                        <textarea
+                            id="comentarios"
+                            name="comentarios"
+                            rows="4"
+                            placeholder="¿Tienes alguna solicitud especial?"></textarea>
+                    </div>
+                    
+                    <button
+                        type="submit"class="boton-reserva">Confirmar reservacion</button>
+                </form>
+            </section>
+        </main>
+
+        <footer class="pie">
+        <h3>TIERRA AZTECA</h3>
+        <p>
+        Sabores de México en cada platillo
+        </p>
+
+        <p class="copyright">
+        © 2026 Tierra Azteca | Todos los derechos reservados
+        </p>
+      </footer>
+   </body>
+</html>

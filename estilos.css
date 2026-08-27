@@ -1,0 +1,1332 @@
+/* ==========================================================================
+   1. RESET Y VARIABLES GENERALES
+   ========================================================================== */
+
+/* Reset básico para asegurar consistencia en diferentes navegadores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Paleta de colores de Tierra Azteca */
+:root {
+    --terracota-primary: #A8523A;
+    --verde-jade: #339C93;
+    --oro-solar: #DAA520;
+    --azul-cobalto-talavera: #1C4F81;
+    --rojo-chile-vibrante: #C12D23;
+    --charcoal-volcanico: #2A2A2A;
+    --pergamino-blanco: #F5F5DC;
+    --blanco-limpio: #FFFFFF;
+}
+
+/* Estilos base del documento */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--pergamino-blanco);
+    color: var(--charcoal-volcanico);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. HEADER / ENCABEZADO
+   ========================================================================== */
+header {
+    background: linear-gradient(90deg, #6e250e, #8a3215, #6e250e);
+    color: var(--blanco-limpio);
+    min-height: 100px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    animation: aparecerHeader 0.8s ease-out;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--blanco-limpio);
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+header nav a {
+    color: var(--blanco-limpio);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 10px 5px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+header nav a:hover {
+    color: var(--oro-solar);
+    transform: translateY(-3px);
+    border-bottom: 3px solid var(--oro-solar);
+}
+
+/* ==========================================================================
+   3. PÁGINA DE LOGIN (index.html)
+   ========================================================================== */
+.hero-login {
+    background-image: url('fondo-login.jpg.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: calc(100vh - 110px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.tarjeta-login {
+    width: 100%;
+    max-width: 350px;
+    background-color: transparent;
+    box-shadow: none;
+    border: none;
+    padding-top: 110px; 
+    padding-bottom: 20px;
+    padding-left: 15px;
+    padding-right: 15px;
+    text-align: center;
+}
+
+.tarjeta-login h2 {
+    color: var(--terracota-primary);
+    margin-bottom: 8px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+fieldset {
+    border: 5px solid rgba(146, 71, 50, 0.438);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 0;
+}
+
+legend {
+    font-size: 0.8rem;
+    color: #444;
+    margin-bottom: 20px;
+    display: block;
+    width: 100%;
+}
+
+.campo {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.tarjeta-login label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--charcoal-volcanico);
+}
+
+.tarjeta-login input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Pseudo-clase de foco para accesibilidad */
+.tarjeta-login input:focus {
+    outline: none;
+    border-color: var(--verde-jade);
+    box-shadow: 0 0 5px rgba(51, 156, 147, 0.5);
+}
+
+.tarjeta-login .boton-enviar {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: var(--terracota-primary);
+    color: var(--blanco-limpio);
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.tarjeta-login .boton-enviar:hover {
+    background-color: var(--rojo-chile-vibrante);
+}
+
+/* ==========================================================================
+   4. LAYOUT PRINCIPAL Y BANNER (inicio.html)
+   ========================================================================== */
+.contenedor-layout {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.banner-inicio {
+    width: 100%;
+    height: 450px;
+    background-image: url(fondo-inicio.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+    animation: aparecerBanner 1.2s ease-out, movimientoFondo 10s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   5. SECCIONES DE CONTENIDO Y ARTÍCULOS
+   ========================================================================== */
+.contenedor-layout main section {
+    background-color: var(--pergamino-blanco);
+    padding: 45px 5%;
+    border-top: 4px solid var(--terracota-primary);
+    box-sizing: border-box;
+    animation: aparecerContenido 1s ease-out;
+}
+
+.contenedor-layout main section h2 {
+    color: var(--terracota-primary);
+    text-align: center;
+    font-size: 2rem;
+    margin-top: 0;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.contenedor-layout main section h2::before,
+.contenedor-layout main section h2::after {
+    color: var(--oro-solar);
+}
+.contenedor-layout main section h2::before { content: "✦ ─── "; }
+.contenedor-layout main section h2::after { content: " ─── ✦"; }
+
+.contenedor-layout main section > p {
+    max-width: 700px;
+    margin: 0 auto 25px auto;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    text-align: center;
+    color: var(--charcoal-volcanico);
+}
+
+.contenedor-layout article {
+    background-color: #fff1d6;
+    border-left: 6px solid var(--verde-jade);
+    border-radius: 8px;
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 750px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contenedor-layout article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.contenedor-layout article h3 {
+    color: var(--terracota-primary);
+    margin-top: 0;
+    font-size: 1.25rem;
+}
+
+.contenedor-layout article p {
+    line-height: 1.6;
+    color: var(--charcoal-volcanico);
+}
+
+.contenedor-layout article em {
+    color: #4a4038;
+    line-height: 1.7;
+}
+
+.estrellas {
+    text-align: center;
+    color: var(--oro-solar);
+    font-size: 28px;
+    letter-spacing: 5px;
+    margin: 15px 0;
+    animation: estrellas 1.5s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   6. SECCIÓN MENÚ DESTACADO
+   ========================================================================== */
+.menu-inicio {
+    background-color: var(--pergamino-blanco);
+    padding: 55px 6% 65px;
+    text-align: center;
+    border-top: 4px solid var(--terracota-primary);
+    position: relative;
+    overflow: hidden;
+    animation: aparecerMenu 1s ease-out;
+}
+
+.menu-inicio::before,
+.menu-inicio::after {
+    content: "✦";
+    position: absolute;
+    font-size: 45px;
+    color: var(--oro-solar);
+    opacity: 0.35;
+    animation: girarDecoracion 6s linear infinite;
+}
+
+.menu-inicio::before { top: 25px; left: 7%; }
+.menu-inicio::after { bottom: 25px; right: 7%; animation-direction: reverse; }
+
+.menu-inicio h2 {
+    color: var(--terracota-primary);
+    font-size: 2.4rem;
+    margin: 0 0 40px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 2;
+}
+
+.menu-inicio h2::before { content: "✦ ───── "; color: var(--oro-solar); }
+.menu-inicio h2::after { content: " ───── ✦"; color: var(--oro-solar); }
+
+/* Grid de tarjetas del menú */
+.menu-tarjetas {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.menu-card {
+    background: linear-gradient(145deg, #fff8e8, #fff0d2);
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid rgba(168, 82, 58, 0.20);
+    border-top: 6px solid var(--verde-jade);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-top-color 0.35s ease;
+    animation: aparecerTarjeta 0.8s ease-out both;
+    overflow: hidden;
+}
+
+.menu-card:hover {
+    transform: translateY(-12px);
+    border-top-color: var(--terracota-primary);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.20);
+}
+
+.menu-imagen {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.menu-imagen img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease, filter 0.4s ease;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.menu-card:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.08);
+}
+
+.menu-icono {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--verde-jade);
+    border-radius: 50%;
+    font-size: 38px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.35s ease, background-color 0.35s ease;
+}
+
+.menu-card:hover .menu-icono {
+    transform: rotate(8deg) scale(1.12);
+    background-color: var(--terracota-primary);
+}
+
+.menu-card h3 {
+    color: var(--terracota-primary);
+    font-size: 1.35rem;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.menu-card h3::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 3px;
+    margin: 8px auto;
+    background-color: var(--oro-solar);
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+.menu-card:hover h3::after { width: 75px; }
+
+.menu-card p {
+    color: var(--charcoal-volcanico);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 12px 0 0;
+}
+
+.boton-menu {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 14px 32px;
+    background-color: var(--terracota-primary);
+    color: var(--blanco-limpio);
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.boton-menu:hover {
+    background-color: var(--verde-jade);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.20);
+}
+
+/* ==========================================================================
+   7. FORMULARIO DE RESERVACIONES (servicios.html)
+   ========================================================================== */
+.reservaciones {
+    width: 100%;
+    background-color: var(--pergamino-blanco);
+    padding-bottom: 60px;
+}
+
+.reservaciones-inicio {
+    text-align: center;
+    padding: 55px 6% 35px;
+    border-top: 4px solid var(--terracota-primary);
+    animation: aparecerContenido 1s ease-out;
+}
+
+.reservaciones-inicio h2 {
+    color: var(--terracota-primary);
+    font-size: 2.4rem;
+    margin: 0 0 15px;
+    letter-spacing: 1px;
+}
+
+.reservaciones-inicio h2::after { content: " ───── ✦"; color: var(--oro-solar); }
+
+.reservaciones-inicio p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--charcoal-volcanico);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.formulario-reserva {
+    width: 90%;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 35px;
+    background: linear-gradient(145deg, #fff8e8, #fff0d2);
+    border-radius: 15px;
+    border-top: 6px solid var(--verde-jade);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+    animation: aparecerReserva 1s ease-out;
+}
+
+.campo-reserva {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.campo-reserva label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--charcoal-volcanico);
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.campo-reserva input,
+.campo-reserva select,
+.campo-reserva textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 7px;
+    background-color: var(--blanco-limpio);
+    color: var(--charcoal-volcanico);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.campo-reserva input:focus,
+.campo-reserva select:focus,
+.campo-reserva textarea:focus {
+    outline: none;
+    border-color: var(--verde-jade);
+    box-shadow: 0 0 7px rgba(51, 156, 147, 0.35);
+}
+
+.fila-reserva {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.boton-reserva {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    background-color: var(--terracota-primary);
+    color: var(--blanco-limpio);
+    border: none;
+    border-radius: 7px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.boton-reserva:hover {
+    background-color: var(--verde-jade);
+    transform: translateY(-4px);
+    box-shadow: 0 9px 18px rgba(0, 0, 0, 0.20);
+}
+
+.info-reserva {
+    max-width: 650px;
+    margin: 30px auto 0;
+    padding: 25px;
+    background-color: #fff1d6;
+    border-left: 6px solid var(--oro-solar);
+    border-radius: 10px; 
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+.info-reserva h3 { color: var(--terracota-primary); margin-bottom: 10px; }
+.info-reserva p { color: var(--charcoal-volcanico); margin: 6px 0; }
+
+/* ==========================================================================
+   8. ASIDE / BARRA LATERAL (info-lateral)
+   ========================================================================== */
+.info-lateral {
+    background: linear-gradient(145deg, #9b3d18, #c05221);
+    color: var(--blanco-limpio);
+    padding: 35px 6%;
+    box-sizing: border-box;
+    text-align: center;
+    animation: aparecerInfo 1.2s ease-out;
+}
+
+.info-lateral h3 {
+    color: var(--blanco-limpio);
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--oro-solar);
+    padding-bottom: 10px;
+}
+
+.info-lateral p {
+    color: var(--blanco-limpio) !important;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+/* ==========================================================================
+   9. FOOTER / PIE DE PÁGINA
+   ========================================================================== */
+footer {
+    background-color: #24160f; /* Color oscuro específico para footer */
+    color: var(--blanco-limpio);
+    text-align: center;
+    padding: 22px 10px;
+    border-top: 4px solid var(--oro-solar);
+    animation: aparecerFooter 1.2s ease-out;
+}
+
+footer p {
+    margin: 0;
+    color: var(--blanco-limpio);
+}
+
+/* Clases auxiliares */
+.animar-entrada {
+    animation-name: fadeInUp;
+    animation-duration: 0.8s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+/* ==========================================================================
+   10. ANIMACIONES / KEYFRAMES
+   ========================================================================== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); } /* Corregido: translateY(0) en lugar de 20px */
+}
+
+@keyframes aparecerBanner {
+    from { opacity: 0; transform: scale(1.05); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes movimientoFondo {
+    from { background-position: center center; }
+    to { background-position: 52% center; }
+}
+
+@keyframes aparecerHeader {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aparecerContenido {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes estrellas {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+@keyframes aparecerInfo {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes aparecerFooter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes aparecerMenu {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aparecerTarjeta {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes girarDecoracion {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes aparecerReserva {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Staggering para animaciones de las tarjetas del menú */
+.menu-card:nth-child(1) { animation-delay: 0.1s; }
+.menu-card:nth-child(2) { animation-delay: 0.25s; }
+.menu-card:nth-child(3) { animation-delay: 0.4s; }
+.menu-card:nth-child(4) { animation-delay: 0.55s; }
+
+/* ==========================================================================
+   11. MEDIA QUERIES (DISEÑO RESPONSIVO)
+   ========================================================================== */
+
+/* Pantallas medianas (Tablets) */
+@media (max-width: 900px) {
+    header { flex-direction: column; gap: 15px; text-align: center; }
+    header nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
+    .banner-inicio { height: 400px; background-position: center center; }
+    .contenedor-layout main section { padding: 40px 6%; }
+    .menu-tarjetas { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .menu-inicio h2 { font-size: 2rem; }
+    .menu-card img { height: 170px; }
+    .formulario-reserva { width: 90%; padding: 30px; }
+}
+
+/* Pantallas pequeñas (Móviles) */
+@media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+    header nav { gap: 10px; }
+    header nav a { font-size: 0.85rem; }
+    .banner-inicio { height: 200px; animation: aparecerBanner 1s ease-out; }
+    .contenedor-layout main section { padding: 30px 5%; }
+    .contenedor-layout main section h2 { font-size: 1.5rem; }
+    .contenedor-layout article { padding: 20px; }
+    .info-lateral { padding: 30px 8%; }
+    .estrellas { animation: none; }
+    .menu-inicio { padding: 40px 5%; }
+    .menu-inicio h2 { font-size: 1.7rem; }
+    .menu-inicio h2::before, .menu-inicio h2::after { content: ""; }
+    .menu-tarjetas { grid-template-columns: 1fr; }
+    .menu-card { padding: 20px 18px; }
+    .menu-card img { height: 200px; }
+    .menu-icono { width: 65px; height: 65px; font-size: 32px; }
+    .reservaciones-inicio { padding: 40px 5% 25px; }
+    .reservaciones-inicio h2 { font-size: 1.8rem; }
+    .reservaciones-inicio h2::before, .reservaciones-inicio h2::after { content: ""; }
+    .formulario-reserva { width: 90%; padding: 25px 20px; }
+    .fila-reserva { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* =========================================
+   PÁGINA DE RESERVACIONES
+========================================= */
+
+.reservaciones {
+    min-height: calc(100vh - 100px);
+    /* FONDO DE RESERVACIONES */
+    background-image:
+        linear-gradient(
+            rgba(35, 20, 12, 0.55),
+            rgba(35, 20, 12, 0.55)
+        ),
+        url("fondo\ reservaciones.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 55px 20px 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    position: relative;
+}
+
+/* =========================================
+   TÍTULO
+========================================= */
+.reservaciones h2 {
+    color: var(--terracota-primary);
+    font-size: 2.2rem;
+    text-align: center;
+    margin: 0 0 12px;
+    text-shadow:
+     0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.reservaciones h2::after {
+    content: " ✦";
+    color: var(--oro-solar);
+}
+
+/* =========================================
+   DESCRIPCIÓN
+========================================= */
+
+.reservaciones > p {
+    max-width: 600px;
+    text-align: center;
+    color: var(--charcoal-volcanico);
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+.formulario-reserva {
+    width: 100%;
+    max-width: 435px;
+    background: rgba(255, 248, 232, 0.96);
+    padding: 30px 25px;
+    border-radius: 12px;
+    border-top: 5px solid var(--verde-jade);
+    box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.25);
+    animation: aparecerReserva 0.8s ease-out;
+}
+
+/* =========================================
+   CAMPOS
+========================================= */
+
+.formulario-reserva label {
+    display: block;
+    color: var(--charcoal-volcanico);
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.formulario-reserva input,
+.formulario-reserva select,
+.formulario-reserva textarea {
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 17px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: var(--blanco-limpio);
+    color: var(--charcoal-volcanico);
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* =========================================
+   EFECTO AL SELECCIONAR
+========================================= */
+.formulario-reserva input:focus,
+.formulario-reserva select:focus,
+.formulario-reserva textarea:focus {
+    outline: none;
+    border-color: var(--verde-jade);
+    box-shadow:
+    0 0 0 3px rgba(51, 156, 147, 0.18);
+}
+
+/* =========================================
+   FECHA Y HORA
+========================================= */
+.reserva-datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* =========================================
+   BOTÓN
+========================================= */
+.boton-reserva {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--terracota-primary);
+    color: var(--blanco-limpio);
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.boton-reserva:hover {
+    background-color: var(--verde-jade);
+    transform: translateY(-3px);
+    box-shadow:
+        0 7px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   ANIMACIÓN
+========================================= */
+@keyframes aparecerReserva {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================================
+   TABLET
+========================================= */
+@media (max-width: 700px) {
+    .reservaciones {
+        padding: 40px 15px 55px;
+    }
+
+    .reservaciones h2 {
+        font-size: 1.9rem;
+    }
+}
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media (max-width: 500px) {
+    .reservaciones {
+        padding: 35px 12px 45px;
+    }
+    .reservaciones h2 {
+        font-size: 1.6rem;
+    }
+    .formulario-reserva {
+        padding: 25px 18px;
+    }
+    .reserva-datos {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+.menu-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   TIERRA AZTECA
+   CONFIRMACIÓN DE RESERVA
+   ========================================= */
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-image:
+    linear-gradient(
+     rgba(42, 42, 42, 0.65),
+    rgba(42, 42, 42, 0.65)
+    ),
+    url("fondo-inicio.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--charcoal-volcanico);
+    min-height: 100vh;
+}
+
+/* =========================================
+   ENCABEZADO
+   ========================================= */
+.encabezado {
+    width: 100%;
+    padding: 18px 8%;
+    background-color: var(--terracota-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* LOGO */
+.logo h2 {
+    color: var(--oro-solar);
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+/* MENÚ */
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    color: var(--blanco-limpio);
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+color: var(--oro-solar);
+}
+
+/* =========================================
+   CONTENEDOR
+   ========================================= */
+.contenedor {
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* =========================================
+   TARJETA
+   ========================================= */
+.tarjeta-confirmacion {
+    width: 100%;
+    max-width: 650px;
+    background-color: var(--pergamino-blanco);
+    padding: 45px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35);
+    border: 4px solid var(--oro-solar);
+    animation: aparecer 0.8s ease;
+}
+
+/* =========================================
+   ANIMACIÓN
+   ========================================= */
+@keyframes aparecer {
+    from {
+    opacity: 0;
+    transform: translateY(30px);
+    }
+
+    to {
+    opacity: 1;
+    transform: translateY(0);
+    }
+}
+
+/* =========================================
+   ICONO DE ÉXITO
+   ========================================= */
+.icono-exito {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: var(--verde-jade);
+    color: var(--blanco-limpio);
+    font-size: 55px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow:
+    0 5px 12px rgba(0, 0, 0, 0.25);
+    animation: aparecerIcono 0.8s ease;
+}
+
+/* ANIMACIÓN DEL ICONO */
+@keyframes aparecerIcono {
+    from {
+    opacity: 0;
+    transform: scale(0.5);
+    }
+
+    to {
+    opacity: 1;
+    transform: scale(1);
+    }
+}
+
+/* =========================================
+   TÍTULO
+   ========================================= */
+.tarjeta-confirmacion h1 {
+    color: var(--terracota-primary);
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+/* DECORACIÓN DEL TÍTULO */
+.tarjeta-confirmacion h1::after {
+    content: " ✦";
+    color: var(--oro-solar);
+}
+
+/* =========================================
+   MENSAJE
+   ========================================= */
+.mensaje {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--charcoal-volcanico);
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   DETALLES
+   ========================================= */
+.detalles {
+    text-align: left;
+    background-color: var(--pergamino-blanco);
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 6px solid var(--oro-solar);
+    margin-bottom: 25px;
+    box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* TÍTULO DE DETALLES */
+.detalles h2 {
+    text-align: center;
+    color: var(--terracota-primary);
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+/* =========================================
+   CADA DETALLE
+   ========================================= */
+.detalle {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 5px;
+    border-bottom:
+    1px solid rgba(168, 82, 58, 0.20);
+}
+
+.detalle:last-child {
+border-bottom: none;
+}
+
+/* ICONOS */
+.detalle > span {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--azul-cobalto-talavera);
+    color: var(--blanco-limpio);
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+/* TÍTULO DE CADA DATO */
+.detalle strong {
+    color: var(--terracota-primary);
+    font-size: 15px;
+}
+
+/* INFORMACIÓN */
+.detalle p {
+    margin-top: 4px;
+    color: var(--charcoal-volcanico);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   AVISO
+   ========================================= */
+.aviso {
+    background-color:
+    rgba(218, 165, 32, 0.20);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 30px;
+    color: var(--charcoal-volcanico);
+    line-height: 1.5;
+    border-left:
+    5px solid var(--oro-solar);
+}
+
+.aviso p {
+margin: 0;
+}
+
+/* =========================================
+   BOTONES
+   ========================================= */
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.acciones a {
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition:
+    0.3s;
+}
+
+/* =========================================
+   BOTÓN PRINCIPAL
+   ========================================= */
+.btn-principal {
+    background-color:
+    var(--terracota-primary);
+    color: var(--blanco-limpio);
+}
+
+.btn-principal:hover {
+    background-color:
+    var(--rojo-chile-vibrante);
+    color: var(--blanco-limpio);
+    transform: translateY(-3px);
+    box-shadow:
+    0 7px 15px rgba(0, 0, 0, 0.20);
+}
+
+/* =========================================
+   BOTÓN SECUNDARIO
+   ========================================= */
+.btn-secundario {
+    background-color:
+    var(--verde-jade);
+    color: var(--blanco-limpio);
+}
+
+.btn-secundario:hover {
+    background-color:
+    var(--azul-cobalto-talavera);
+    color: var(--blanco-limpio);
+    transform: translateY(-3px);
+    box-shadow:
+    0 7px 15px rgba(0, 0, 0, 0.20);
+}
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+.pie {
+    text-align: center;
+    background-color:
+    var(--charcoal-volcanico);
+    color: var(--blanco-limpio);
+    padding: 30px 20px;
+    border-top:
+    4px solid var(--oro-solar);
+}
+
+.pie h3 {
+    color: var(--oro-solar);
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.pie p {
+margin: 6px;
+}
+
+.copyright {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-top: 15px !important;
+}
+
+/* =========================================
+   DISEÑO PARA TABLET
+   ========================================= */
+@media (max-width: 700px) {
+    .encabezado {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    }
+
+    .menu {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    }
+
+    .tarjeta-confirmacion {
+    padding: 30px 20px;
+    }
+
+    .tarjeta-confirmacion h1 {
+    font-size: 28px;
+    }
+
+    .detalle {
+    gap: 10px;
+    }
+
+    .acciones {
+    flex-direction: column;
+    }
+
+    .acciones a {
+    width: 100%;
+    text-align: center;
+    }
+}
+
+/* =========================================
+   DISEÑO PARA CELULAR
+   ========================================= */
+@media (max-width: 500px) {
+    .contenedor {
+    padding: 35px 12px;
+    }
+
+    .tarjeta-confirmacion {
+    padding: 25px 18px;
+    border-radius: 15px;
+    }
+
+    .tarjeta-confirmacion h1 {
+    font-size: 24px;
+    }
+
+    .icono-exito {
+    width: 70px;
+    height: 70px;
+    font-size: 42px;
+    }
+
+    .detalles {
+    padding: 18px;
+    }
+
+    .detalle > span {
+    width: 35px;
+    height: 35px;
+    font-size: 17px;
+    }
+
+    .detalle p {
+    font-size: 14px;
+    }
+
+    .acciones a {
+    width: 100%;
+    }
+}
